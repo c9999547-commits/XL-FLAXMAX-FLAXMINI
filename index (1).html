@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0072BC">
+<title>Lutfhi Cell — Kuota XL FLAXMAX & FLAXMINI</title>
+<style>
+:root{
+  --blue:#0072BC;--blue2:#0099E5;--wa:#25D366;--wa-dark:#1da851;
+  --text:#0b2a4a;--muted:#5b7089;--card:#fff;--line:#d8e8f5;--danger:#d93025;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--text);min-height:100vh;min-height:100dvh;
+  background:linear-gradient(180deg,#e3f2fd 0%,#f2f9ff 55%,#ffffff 100%);
+  background-attachment:fixed;overflow-x:hidden;
+}
+body.lock{overflow:hidden}
+.app{max-width:480px;margin:0 auto;padding:0 14px 32px}
+header{
+  margin:0 -14px;padding:calc(22px + env(safe-area-inset-top)) 20px 26px;text-align:center;color:#fff;
+  background:linear-gradient(135deg,var(--blue) 0%,var(--blue2) 100%);
+  border-radius:0 0 26px 26px;box-shadow:0 8px 22px rgba(0,114,188,.25);
+}
+header h1{font-size:1.55rem;font-weight:800;letter-spacing:.2px}
+header p{margin-top:4px;font-size:.92rem;opacity:.92}
+.tabs{
+  display:flex;gap:6px;padding:5px;margin:-20px 4px 16px;position:relative;z-index:2;
+  background:#fff;border-radius:16px;box-shadow:0 6px 18px rgba(0,60,110,.14);
+}
+.tab{
+  flex:1;border:0;background:transparent;font:inherit;font-weight:700;font-size:.9rem;color:var(--muted);
+  padding:12px 6px;border-radius:12px;cursor:pointer;min-height:46px;transition:all .2s;
+}
+.tab:active{transform:scale(.96)}
+.tab.active{color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue2));box-shadow:0 4px 10px rgba(0,114,188,.35)}
+.group-title{
+  display:flex;align-items:center;gap:8px;margin:18px 4px 10px;font-size:.95rem;font-weight:800;color:var(--blue);
+}
+.group-title:first-child{margin-top:4px}
+.group-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{
+  appearance:none;border:1.5px solid var(--line);background:var(--card);border-radius:16px;
+  padding:14px 12px;text-align:center;font:inherit;color:inherit;cursor:pointer;min-height:96px;
+  box-shadow:0 2px 8px rgba(0,60,110,.06);transition:transform .15s,box-shadow .15s,border-color .15s;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+}
+.card:hover{border-color:var(--blue2);box-shadow:0 6px 16px rgba(0,114,188,.16)}
+.card:active{transform:scale(.95);border-color:var(--blue);background:#f0f8ff}
+.card .qty{font-size:1.45rem;font-weight:800;color:var(--blue)}
+.card .dur{font-size:.78rem;color:var(--muted);font-weight:600}
+.card .price{margin-top:4px;font-size:.98rem;font-weight:800;color:var(--text)}
+.fade{animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.overlay{
+  position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;
+  padding:16px;background:rgba(8,30,55,.55);overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+.overlay.show{display:flex;animation:ofade .2s ease}
+@keyframes ofade{from{opacity:0}to{opacity:1}}
+.modal{
+  width:100%;max-width:420px;max-height:calc(100dvh - 32px);overflow-y:auto;margin:auto;
+  background:#fff;border-radius:22px;padding:18px 18px 20px;box-shadow:0 20px 50px rgba(0,0,0,.3);
+  animation:pop .25s cubic-bezier(.2,.9,.3,1.2);
+}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(10px)}to{opacity:1;transform:none}}
+.back{
+  border:0;background:#eef6fd;color:var(--blue);font:inherit;font-weight:700;font-size:.9rem;
+  padding:9px 14px;border-radius:12px;cursor:pointer;min-height:40px;
+}
+.back:active{transform:scale(.95)}
+.modal h2{margin:14px 0 12px;font-size:1.25rem;color:var(--text)}
+.summary{
+  background:linear-gradient(135deg,#eaf5fe,#f5fbff);border:1.5px solid var(--line);
+  border-radius:16px;padding:14px;margin-bottom:16px;
+}
+.summary .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;font-size:.92rem}
+.summary .row span:first-child{color:var(--muted)}
+.summary .row b{font-weight:800;text-align:right}
+.summary .row.big b{color:var(--blue);font-size:1.15rem}
+label{display:block;font-size:.88rem;font-weight:700;margin-bottom:7px}
+.phone{
+  display:flex;align-items:stretch;border:2px solid var(--line);border-radius:14px;overflow:hidden;
+  background:#fff;transition:border-color .2s,box-shadow .2s;
+}
+.phone:focus-within{border-color:var(--blue2);box-shadow:0 0 0 4px rgba(0,153,229,.15)}
+.phone.error{border-color:var(--danger);box-shadow:0 0 0 4px rgba(217,48,37,.12)}
+.phone .pre{display:flex;align-items:center;padding:0 12px;background:#eef6fd;font-weight:800;color:var(--blue)}
+.phone input{
+  flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:1.05rem;padding:14px 12px;color:var(--text);background:transparent;
+}
+.error-msg{display:none;margin-top:8px;font-size:.85rem;font-weight:600;color:var(--danger)}
+.error-msg.show{display:block;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.send{
+  width:100%;margin-top:16px;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:1rem;color:#fff;
+  background:linear-gradient(135deg,var(--wa),var(--wa-dark));padding:15px;border-radius:14px;min-height:52px;
+  box-shadow:0 6px 16px rgba(37,211,102,.4);transition:transform .15s;
+}
+.send:active{transform:scale(.97)}
+.note{margin-top:12px;text-align:center;font-size:.8rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>📶 Lutfhi Cell</h1>
+    <p>Kuota XL FLAXMAX &amp; FLAXMINI</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" id="tab-max" role="tab" data-cat="max" aria-selected="true">FLAXMAX 28 Hari</button>
+    <button class="tab" id="tab-mini" role="tab" data-cat="mini" aria-selected="false">FLAXMINI Harian</button>
+  </nav>
+
+  <main id="list"></main>
+</div>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="back" id="btnBack" type="button">← Kembali</button>
+    <h2 id="mTitle">Konfirmasi Pesanan</h2>
+    <div class="summary">
+      <div class="row"><span>Paket</span><b id="mPkg"></b></div>
+      <div class="row"><span>Durasi</span><b id="mDur"></b></div>
+      <div class="row big"><span>Harga</span><b id="mPrice"></b></div>
+    </div>
+    <label for="phoneInput">Nomor HP</label>
+    <div class="phone" id="phoneBox">
+      <span class="pre">+62</span>
+      <input id="phoneInput" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Contoh: 81234567890" maxlength="16">
+    </div>
+    <div class="error-msg" id="err" role="alert"></div>
+    <button class="send" id="btnSend" type="button">💬 Kirim Pesanan ke WhatsApp</button>
+    <p class="note">Pastikan nomor sudah benar sebelum mengirim.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var WA_NUMBER = "6283143271908";
+
+  // ===== DATA PAKET (jangan diubah) =====
+  var MAX = [
+    ["7GB","Rp36.000"],["10GB","Rp44.000"],["15GB","Rp50.000"],["22GB","Rp60.000"],
+    ["28GB","Rp70.000"],["36GB","Rp77.000"],["46GB","Rp86.000"],["65GB","Rp96.000"],
+    ["100GB","Rp112.000"],["150GB","Rp150.000"],["250GB","Rp205.000"],["400GB","Rp206.000"],["600GB","Rp300.000"]
+  ];
+  var MINI = [
+    {days:1,items:[["8GB","Rp9.000"],["12GB","Rp12.000"]]},
+    {days:2,items:[["6GB","Rp13.000"],["12GB","Rp15.000"],["15GB","Rp16.000"]]},
+    {days:3,items:[["4GB","Rp14.000"],["6GB","Rp16.000"],["20GB","Rp22.000"],["30GB","Rp27.000"]]},
+    {days:5,items:[["4GB","Rp16.000"],["8GB","Rp20.000"]]},
+    {days:7,items:[["4GB","Rp18.000"],["6GB","Rp20.000"],["10GB","Rp26.000"],["20GB","Rp32.000"],["33GB","Rp40.000"],["80GB","Rp52.000"]]},
+    {days:10,items:[["7GB","Rp24.000"],["9GB","Rp30.000"],["11GB","Rp31.000"],["125GB","Rp76.000"],["150GB","Rp77.000"]]},
+    {days:14,items:[["5GB","Rp21.000"],["9GB","Rp30.000"],["15GB","Rp39.000"],["27GB","Rp50.000"],["60GB","Rp76.000"],["165GB","Rp100.000"]]}
+  ];
+  // ===== AKHIR DATA =====
+
+  var listEl = document.getElementById("list");
+  var overlay = document.getElementById("overlay");
+  var phoneInput = document.getElementById("phoneInput");
+  var phoneBox = document.getElementById("phoneBox");
+  var errEl = document.getElementById("err");
+  var selected = null;
+  var activeCat = "max";
+  var lastFocus = null;
+
+  function card(qty, days, price){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "card";
+    b.setAttribute("data-qty", qty);
+    b.setAttribute("data-days", days);
+    b.setAttribute("data-price", price);
+    b.innerHTML = '<span class="qty">'+qty+'</span><span class="dur">'+days+' Hari</span><span class="price">'+price+'</span>';
+    return b;
+  }
+
+  function render(cat){
+    listEl.innerHTML = "";
+    var wrap = document.createElement("div");
+    wrap.className = "fade";
+    if(cat === "max"){
+      var g = document.createElement("div");
+      g.className = "grid";
+      MAX.forEach(function(p){ g.appendChild(card(p[0], 28, p[1])); });
+      wrap.appendChild(g);
+    } else {
+      MINI.forEach(function(grp){
+        var t = document.createElement("div");
+        t.className = "group-title";
+        t.textContent = "FLAXMINI — " + grp.days + " Hari";
+        wrap.appendChild(t);
+        var g = document.createElement("div");
+        g.className = "grid";
+        grp.items.forEach(function(p){ g.appendChild(card(p[0], grp.days, p[1])); });
+        wrap.appendChild(g);
+      });
+    }
+    listEl.appendChild(wrap);
+  }
+
+  function setTab(cat){
+    activeCat = cat;
+    ["max","mini"].forEach(function(c){
+      var t = document.getElementById("tab-"+c);
+      var on = c === cat;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    render(cat);
+  }
+
+  document.querySelector(".tabs").addEventListener("click", function(e){
+    var t = e.target.closest(".tab");
+    if(t) setTab(t.getAttribute("data-cat"));
+  });
+
+  listEl.addEventListener("click", function(e){
+    var c = e.target.closest(".card");
+    if(!c) return;
+    lastFocus = c;
+    selected = {
+      qty: c.getAttribute("data-qty"),
+      days: c.getAttribute("data-days"),
+      price: c.getAttribute("data-price")
+    };
+    openModal();
+  });
+
+  function showError(msg){
+    errEl.textContent = msg;
+    errEl.classList.remove("show");
+    void errEl.offsetWidth;
+    errEl.classList.add("show");
+    phoneBox.classList.add("error");
+  }
+  function clearError(){
+    errEl.classList.remove("show");
+    errEl.textContent = "";
+    phoneBox.classList.remove("error");
+  }
+
+  function openModal(){
+    document.getElementById("mPkg").textContent = selected.qty;
+    document.getElementById("mDur").textContent = selected.days + " Hari";
+    document.getElementById("mPrice").textContent = selected.price;
+    phoneInput.value = "";
+    clearError();
+    overlay.classList.add("show");
+    overlay.setAttribute("aria-hidden","false");
+    document.body.classList.add("lock");
+    setTimeout(function(){ phoneInput.focus({preventScroll:true}); }, 80);
+  }
+  function closeModal(){
+    overlay.classList.remove("show");
+    overlay.setAttribute("aria-hidden","true");
+    document.body.classList.remove("lock");
+    if(lastFocus && lastFocus.focus) lastFocus.focus({preventScroll:true});
+  }
+
+  document.getElementById("btnBack").addEventListener("click", closeModal);
+  overlay.addEventListener("click", function(e){ if(e.target === overlay) closeModal(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && overlay.classList.contains("show")) closeModal();
+  });
+
+  // Hanya angka; buang awalan 0 / 62 agar tidak dobel; maksimal 13 digit setelah +62
+  function normalize(raw){
+    var d = String(raw).replace(/\D/g, "");
+    if(d.indexOf("62") === 0) d = d.slice(2);
+    if(d.charAt(0) === "0") d = d.slice(1);
+    return d;
+  }
+  phoneInput.addEventListener("input", function(){
+    var d = normalize(phoneInput.value).slice(0, 13);
+    if(phoneInput.value !== d) phoneInput.value = d;
+    clearError();
+  });
+  phoneInput.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); send(); }
+  });
+
+  function buildMessage(pkg, phone){
+    return "HAY LUTFHI CELL🖐️\n\n" +
+           "ISI ULANG KUOTA XL\n\n" +
+           "NOMINAL=" + pkg.qty + "\n\n" +
+           "DURASI=" + pkg.days + "HARI\n\n" +
+           "HARGA=" + pkg.price.replace("Rp", "") + "\n\n" +
+           "NOMOR=0" + phone;
+  }
+
+  function send(){
+    if(!selected) return;
+    var raw = phoneInput.value.trim();
+    if(raw === ""){ showError("⚠️ Harap masukkan nomor HP terlebih dahulu!"); phoneInput.focus(); return; }
+    var phone = normalize(raw);
+    // Nomor seluler Indonesia: diawali 8, total 9–13 digit setelah kode negara
+    if(!/^8\d{8,12}$/.test(phone)){
+      showError("⚠️ Nomor HP tidak valid. Periksa kembali nomor Anda.");
+      phoneInput.focus();
+      return;
+    }
+    var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(buildMessage(selected, phone));
+    var a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    closeModal();
+  }
+  document.getElementById("btnSend").addEventListener("click", send);
+
+  render("max");
+})();
+</script>
+</body>
+</html>
